@@ -1,4 +1,4 @@
-# StockPortfolio.pro — Verified Financial Data, for Claude
+# StockPortfolio.pro Research Skills, for Claude
 
 Ask Claude about a US company's reported numbers and get the filing they came from.
 
@@ -29,10 +29,14 @@ claude --plugin-dir /path/to/stockportfolio-claude-plugin
 ```
 
 On first use Claude opens a sign-in window to connect the server — there is no API
-key to paste, here or anywhere else. You can also start without an account:
-`sp_health` is free, and an unconnected caller still gets
-**3 research answers and 25 data lookups per rolling 30 days** — company search
-counts as a lookup. Connecting an account raises the allowance.
+key to paste, here or anywhere else. **The data needs a paid StockPortfolio.pro plan.**
+A caller who is not signed in is asked to sign in, and an account without a paid plan
+is told so and gets no data. Plans and prices are on
+[the setup page](https://www.stockportfolio.pro/docs/api-mcp).
+
+This plugin and the StockPortfolio.pro connector in Claude's directory use the same
+server and the same account. The plugin adds the research skill and the `/filed-brief`
+command.
 
 ## What you can ask
 
@@ -44,6 +48,8 @@ counts as a lookup. Connecting an account raises the allowance.
 
 ## The tools
 
+The ones the skill uses most:
+
 | Tool | What it returns |
 | --- | --- |
 | `search_companies` | A company name or ticker resolved to one US-listed company, with its SEC CIK. |
@@ -51,7 +57,10 @@ counts as a lookup. Connecting an account raises the allowance.
 | `search_filings` | The 10-K / 10-Q / 8-K / 20-F / proxy timeline, by form and date, with EDGAR links |
 | `get_filing` | The text of one filing — a named section such as Risk Factors or MD&A, or a search within it |
 | `ask_filings` | A filing-grounded written answer, with the pulls behind it, so the figures can be checked. Metered — it costs far more than a lookup. |
-| `sp_health` | Server version and tool count — the connection check. Free. |
+| `sp_health` | Server version and tool count — the connection check. Uses no allowance. |
+
+The server also has a screener, filing comparisons, red flags, research dossiers and
+your saved portfolio. Claude reads the full list when it connects.
 
 The skill is the part that matters day to day: it holds Claude to the period, the
 citation, and the missing value. Without it a model will happily smooth a `null` into
@@ -80,19 +89,20 @@ name, email address or address.
 
 What happens after a call reaches the connector:
 
-- **Nothing you ask through this connector is stored.** Tool arguments — the ticker,
-  the question — are never written to our database, and no prompt or answer text
-  from a connector call is retained. `ask_filings` runs with an empty conversation
-  history and no portfolio context.
-- **Questions are sent to a third-party language-model provider.** `ask_filings`
-  sends the question text to the model provider we use to compose the answer. Every
-  other tool — the company catalog, the financial statements, the filing search and
-  the filing text — is served from our own database and the SEC's, and reaches no
-  third party. Our [privacy policy](https://www.stockportfolio.pro/privacy)
-  discloses this processing.
-- **Request metadata is kept for up to 30 days.** Tool name, success or failure,
-  latency and token counts are recorded for security, abuse prevention and
-  reliability, and expire after 30 days. The arguments are not part of that record.
+- **The text of your questions and of the answers is not kept.** A question is
+  recorded only as a topic category and a length. `ask_filings` runs with an empty
+  conversation history and no portfolio context.
+- **Tools that write text use a third-party language-model provider.** `ask_filings`
+  and `ask_portfolio` send your question, and `ask_portfolio` also sends the holdings it
+  is asked about. `draft_research_copy` sends the text you give it. Company summaries,
+  research dossiers and filing change reports send company and filing data. The other
+  tools are served from our own database and the SEC's. Our
+  [privacy policy](https://www.stockportfolio.pro/privacy) discloses this processing.
+- **A usage record of each call is kept for 90 days.** It holds the tool used, its
+  research inputs (tickers, metric names, filing types and sections, and company
+  search terms), the outcome, response size and latency, and a pseudonymous caller
+  identifier. The [privacy policy](https://www.stockportfolio.pro/privacy) is the full
+  statement.
 
 ## Links
 

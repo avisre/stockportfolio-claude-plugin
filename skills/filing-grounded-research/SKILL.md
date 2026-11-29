@@ -41,7 +41,7 @@ guess one.
 | What has this company filed lately, with EDGAR links | `search_filings` |
 | What a filing actually says — Risk Factors, MD&A, Legal Proceedings, or a term | `get_filing` |
 | A question needing reasoning across filing content, or prose | `ask_filings` |
-| Is the server up, what version, how much allowance is left | `sp_health` |
+| Is the connection working, what version | `sp_health` |
 
 Two pairs are easy to confuse, and the tool descriptions say which is which:
 
@@ -69,9 +69,10 @@ company filings only.
   the figure came from as you would for any other tool.
 - A `null` and an empty result are different: `null` means the company filed nothing
   for that line, an empty list means the search matched nothing. Say which one you got.
-- Check `sp_health` if a call fails with a quota error; it answers even when the
-  allowance is spent and reports what is left. It is also the free way to confirm the
-  connection works.
+- If a call says sign-in is required or a paid plan is required, tell the user exactly
+  that and stop. Do not answer from your own knowledge instead.
+- `sp_health` confirms the connection works and uses no allowance. If it answers and
+  another call does not, the cause is in that call's own error message.
 - If a tool returns an error naming a bad ticker or a missing argument, fix the
   argument and retry once. Do not fall back to answering from your own knowledge —
   that is the failure mode this toolset exists to prevent.
