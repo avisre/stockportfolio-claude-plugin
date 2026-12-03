@@ -29,10 +29,11 @@ claude --plugin-dir /path/to/stockportfolio-claude-plugin
 ```
 
 On first use Claude opens a sign-in window to connect the server — there is no API
-key to paste, here or anywhere else. **The data needs a paid StockPortfolio.pro plan.**
-A caller who is not signed in is asked to sign in, and an account without a paid plan
-is told so and gets no data. Plans and prices are on
-[the setup page](https://www.stockportfolio.pro/docs/api-mcp).
+key to paste, here or anywhere else. **A new StockPortfolio.pro account gets a 7-day
+free trial, no card needed, that includes this connector and 5 AI questions; after the
+trial the data needs a paid plan.** A caller who is not signed in is asked to sign in,
+and an account without a trial or paid plan is told so and gets no data. Plans and
+prices are on [the setup page](https://www.stockportfolio.pro/docs/api-mcp).
 
 This plugin and the StockPortfolio.pro connector in Claude's directory use the same
 server and the same account. The plugin adds the research skill and the `/filed-brief`
@@ -59,8 +60,9 @@ The ones the skill uses most:
 | `ask_filings` | A filing-grounded written answer, with the pulls behind it, so the figures can be checked. Metered — it costs far more than a lookup. |
 | `sp_health` | Server version and tool count — the connection check. Uses no allowance. |
 
-The server also has a screener, filing comparisons, red flags, research dossiers and
-your saved portfolio. Claude reads the full list when it connects.
+The server also has recent filings, filing comparisons, research dossiers and your
+saved portfolio. Claude reads the full list when it connects. The screener and red-flag
+scans are on [the website](https://www.stockportfolio.pro) only.
 
 The skill is the part that matters day to day: it holds Claude to the period, the
 citation, and the missing value. Without it a model will happily smooth a `null` into
